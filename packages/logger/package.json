@@ -10,12 +10,12 @@
     "build:pack": "tsc && npm pack"
   },
   "dependencies": {
-    "winston": "^3.17.0"
+    "winston": "^3.19.0"
   },
   "license": "MIT",
   
   "devDependencies": {
-    "@types/node": "^22.13.13",
-    "typescript": "^5.8.2"
+   "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }

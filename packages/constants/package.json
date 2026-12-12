@@ -8,11 +8,9 @@
     "build": "tsc",
     "build:pack": "tsc && npm pack"
   },
-  "dependencies": {},
   "license": "MIT",
-  
   "devDependencies": {
-    "@types/node": "^22.13.13",
-    "typescript": "^5.8.2"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }
