@@ -5,7 +5,7 @@ import { AccountType, UserType } from "./type";
 export const getTestUser = (): UserType => ({
   firstName: "Test",
   lastName: "User",
-  email: `test-${Date.now()}@swevivekbharatha.com`,
+  email: `test-${Date.now()}@swedeependra.com`,
   password: `test-${Date.now()}Password123!`,
 });
 
