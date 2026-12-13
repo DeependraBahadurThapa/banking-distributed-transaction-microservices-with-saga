@@ -8,7 +8,7 @@ import { TransactionType } from '../types/transaction.types';
 
 const createSchema = z.object({
   accountType: z
-    .nativeEnum(AccountType)
+    .enum(AccountType)
     .optional()
     .default(AccountType.SAVINGS),
   accountName: z.string().optional().default(SAVINGS_ACCOUNT),
@@ -17,7 +17,7 @@ const createSchema = z.object({
 const transactionSchema = z.object({
   accountNumber: z.string().length(15),
   amount: z.number().positive().multipleOf(0.01),
-  type: z.nativeEnum(TransactionType),
+  type: z.enum(TransactionType),
 });
 
 export class AccountController {
@@ -47,15 +47,15 @@ export class AccountController {
 
   async get(req: Request, res: Response): Promise<any> {
     const account = await this.accountService.findByAccountNumber(
-      req.params.accountNumber,
-      parseInt(req.params.userId),
+      req.params.accountNumber.toString(),
+      parseInt(req.params.userId.toString()),
     );
 
     return res.status(200).json(account);
   }
 
   async delete(req: Request, res: Response): Promise<any> {
-    await this.accountService.delete(req.userId, req.params.accountNumber);
+    await this.accountService.delete(req.userId, req.params.accountNumber.toString());
 
     return res.status(200).json({ message: 'account deleted' });
   }
