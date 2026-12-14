@@ -14,7 +14,7 @@ interface Config {
 }
 
 export const config: Config = {
-  SERVICE_NAME: require('../../package.json').name,
+  SERVICE_NAME: process.env.SERVICE || "api-gateway",
   PORT: Number(process.env.PORT) || 3000,
   DEFAULT_TIMEOUT: Number(process.env.DEFAULT_TIMEOUT || '30000'),
   AUTH_JWT_SECRET:

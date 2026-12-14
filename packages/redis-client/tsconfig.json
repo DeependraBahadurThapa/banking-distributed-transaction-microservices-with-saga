@@ -1,12 +1,26 @@
+
 {
   "compilerOptions": {
     "target": "ESNext",
     "module": "NodeNext",
-    "declaration": true,
+    "moduleResolution": "NodeNext",
+
+    "rootDir": ".",
     "outDir": "./dist",
+
     "strict": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+
+    "verbatimModuleSyntax": false,
+    "isolatedModules": true,
+    "noEmitOnError": true
   },
-  "include": ["./**/*.ts"],
+  "include": ["index.ts"],
   "exclude": ["node_modules", "dist"]
 }

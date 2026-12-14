@@ -24,7 +24,7 @@
 
     // Module compatibility
     "esModuleInterop": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": false,
     "isolatedModules": true,
     "moduleDetection": "force",
     "resolveJsonModule": true,

@@ -11,7 +11,7 @@ interface Config {
 }
 
 export const config: Config = {
-  SERVICE_NAME: require('../../package.json').name,
+  SERVICE_NAME: process.env.SERVICE || "account-service",
   PORT: Number(process.env.PORT) || 3001,
   DATABASE_URL:
     process.env.DATABASE_URL || 'postgres://user:password@localhost:5432/auth',

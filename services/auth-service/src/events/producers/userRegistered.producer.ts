@@ -1,7 +1,7 @@
 import { BaseProducer, KafkaMessage } from '@vbank/kafka-client';
 import { USER_TOPICS } from '@vbank/constants';
 
-const { producer } = require('../kafka');
+import { producer } from "../kafka.js";
 
 export interface UserRegisteredData {
   id: number;

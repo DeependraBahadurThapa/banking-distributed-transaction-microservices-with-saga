@@ -1,4 +1,4 @@
-import Redis from "ioredis";
+import { Redis } from "ioredis";
 import { getLogger } from "@vbank/logger";
 
 const logger = getLogger("@vbank/redis-client", "info");

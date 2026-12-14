@@ -1,6 +1,6 @@
 import KafkaClient from '@vbank/kafka-client';
-import { config } from '../config';
-import logger from '../config/logger';
+import { config } from '../config/index.js';
+import logger from '../config/logger.js';
 
 console.log(config.KAFKA_BROKER,"BROKER")
 
