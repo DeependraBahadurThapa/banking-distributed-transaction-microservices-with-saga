@@ -1,4 +1,4 @@
-# BANK - Microservices With distibuted transaction (Saga (Orchestration and choroegraphy))
+# BANK - Microservices With distibuted transaction (Saga (Orchestration and choreography))
 
 A banking application built with microservices architecture.
 
