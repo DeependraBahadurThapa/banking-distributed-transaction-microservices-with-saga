@@ -1,3 +1,4 @@
+
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -6,28 +7,28 @@ import {
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
-} from 'typeorm';
+} from "typeorm";
 
-import { User } from './user.entity';
+import { User } from "./user.entity";
 
 @Entity()
 export class Credential {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn("increment", { type: "integer" })
   id: number;
 
-  @Column({ unique: true })
+  @Column({ type: "varchar", length: 255, unique: true })
   email: string;
 
-  @Column({ name: 'password_hash' })
+  @Column({ type: "varchar", length: 255, name: "password_hash" })
   passwordHash: string;
 
   @OneToOne(() => User, (user) => user.credential, { cascade: true })
-  @JoinColumn({ name: 'user_id' })
+  @JoinColumn({ name: "user_id" })
   user: User;
 
-  @CreateDateColumn({ name: 'created_at' })
+  @CreateDateColumn({ name: "created_at", type: "timestamp" })
   createdAt: Date;
 
-  @UpdateDateColumn({ name: 'updated_at' })
+  @UpdateDateColumn({ name: "updated_at", type: "timestamp" })
   updatedAt: Date;
 }

@@ -1,5 +1,5 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import "dotenv/config";
+// import "reflect-metadata";
 
 import express, { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
@@ -14,8 +14,9 @@ const app = express();
 
 app.use(helmet());
 app.use(cors());
-app.use(limiter);
+app.use(limiter); //if a  ip in 1.5 min time frame req more 100 times 429 error occurs
 
+// incoming req log global middleware
 app.use((req: Request, res: Response, next: NextFunction) => {
   logger.debug(`${req.method} ${req.url}`);
   next();
@@ -27,11 +28,13 @@ app.get('/health', (req: Request, res: Response) => {
 
 proxyServices(app);
 
+// 404 middleware
 app.use((req: Request, res: Response) => {
   logger.warn(`Resource not found: ${req.method} ${req.url}`);
   res.status(404).json({ message: 'resource not found' });
 });
 
+// 500 internal server error
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   logger.error('Unhandled error:', err);
   res.status(500).json({ message: 'Internal server error' });

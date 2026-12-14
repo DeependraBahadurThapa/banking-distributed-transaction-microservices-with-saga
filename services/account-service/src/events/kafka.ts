@@ -6,6 +6,7 @@ export const kafkaClient = new KafkaClient(config.SERVICE_NAME, [
   config.KAFKA_BROKER,
 ]);
 
+console.log(config.KAFKA_BROKER,"BROKER")
 export const producer = kafkaClient.getProducer();
 
 export const connectKafka = async () => {

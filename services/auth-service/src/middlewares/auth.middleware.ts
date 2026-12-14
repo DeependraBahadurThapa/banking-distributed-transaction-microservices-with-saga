@@ -19,6 +19,7 @@ export const verifyToken = (
     return next();
   }
 
+  // Bearer <toekn> --> ['Bearer', "<token>"]
   const token = req.headers['authorization']?.split(' ')[1];
 
   if (!token) {

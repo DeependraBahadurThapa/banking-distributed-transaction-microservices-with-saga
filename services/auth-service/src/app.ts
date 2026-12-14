@@ -1,5 +1,4 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import "dotenv/config";
 
 import express from 'express';
 import helmet from 'helmet';
@@ -31,6 +30,8 @@ app.use(errorHandler);
 
 AppDataSource.initialize()
   .then(async () => {
+        logger.info("PostgreSQL connected successfully");
+
     await init();
 
     const server = app.listen(config.PORT, () => {
