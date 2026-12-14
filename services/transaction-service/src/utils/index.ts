@@ -5,7 +5,7 @@ export class ApiError extends Error {
   constructor(message: string, statusCode: number, errorCode?: string) {
     super(message);
     this.statusCode = statusCode;
-    this.errorCode = errorCode;
+    this.errorCode = errorCode || "500";
   }
 }
 

@@ -1,12 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import { TransactionType } from '../entity/transaction.entity';
+import { TransactionType } from '../entity/transaction.entity.js';
 import {
   TransactionService,
   transactionService,
-} from '../services/transaction.service';
-import logger from '../config/logger';
-import { createError } from '../utils';
+} from '../services/transaction.service.js';
+import logger from '../config/logger.js';
+import { createError } from '../utils/index.js';
 import { nanoid } from 'nanoid';
 
 const transferSchema = z.object({
@@ -102,7 +102,7 @@ export class TransactionController {
     const { transactionId } = req.params;
 
     const transaction =
-      await transactionService.getByTransactionId(transactionId);
+      await transactionService.getByTransactionId(transactionId?.toString()||"");
 
     if (!transaction) {
       throw createError(`Transaction ${transactionId} not found`, 404);
@@ -119,7 +119,7 @@ export class TransactionController {
     const { referenceId } = req.params;
 
     const transaction =
-      await this.transactionService.getByReferenceId(referenceId);
+      await this.transactionService.getByReferenceId(referenceId?.toString()||"");
 
     if (!transaction) {
       throw createError(

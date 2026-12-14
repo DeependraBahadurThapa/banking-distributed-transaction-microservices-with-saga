@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import logger from '../config/logger';
+import logger from '../config/logger.js';
 
 export const reqLogger = (req: Request, res: Response, next: NextFunction) => {
   logger.debug(`[${req.method}] ${req.originalUrl}`);

@@ -1,6 +1,6 @@
 import { USER_TOPICS } from '@vbank/constants';
 import { BaseProducer, KafkaMessage } from '@vbank/kafka-client';
-import { producer } from '../kafka';
+import { producer } from '../kafka.js';
 
 export interface AccountCreatedData {
   id: number;

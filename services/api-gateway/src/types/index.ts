@@ -1,5 +1,3 @@
-import { NextFunction, Request, Response } from 'express';
-
 export interface ServiceConfig {
   path: string;
   url: string;

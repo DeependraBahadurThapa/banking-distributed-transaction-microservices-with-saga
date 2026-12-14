@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import logger from '../config/logger';
-import { CustomError } from '../types';
+import logger from '../config/logger.js';
+import { CustomError } from '../types/index.js';
 
 export const errorHandler = (
   error: CustomError,

@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { TransactionController } from '../controllers/transaction.controller';
-import { transactionService } from '../services/transaction.service';
-import { ExternalTransactionController } from '../controllers/external.transaction.controller';
-import { config } from '../config';
+import { TransactionController } from '../controllers/transaction.controller.js';
+import { transactionService } from '../services/transaction.service.js';
+import { ExternalTransactionController } from '../controllers/external.transaction.controller.js';
+import { config } from '../config/index.js';
 
 const transactionRouter = Router();
 const transactionController = new TransactionController(transactionService);

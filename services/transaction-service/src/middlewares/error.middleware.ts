@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import logger from '../config/logger';
-import { CustomError } from '../types';
+import logger from '../config/logger.js';
+import { CustomError } from '../types/index.js';
 
 export const errorHandler = (
   error: CustomError,
@@ -15,7 +15,7 @@ export const errorHandler = (
     res.status(400).json({
       status: 'error',
       message: 'Invalid input',
-      errors: error.errors,
+      errors: error.issues,
     });
     return;
   }

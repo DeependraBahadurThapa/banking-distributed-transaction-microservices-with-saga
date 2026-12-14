@@ -2,14 +2,14 @@ import jwt from 'jsonwebtoken';
 import ms from 'ms';
 import bcrypt from 'bcrypt';
 
-import { AppDataSource } from '../data-source';
-import { config } from '../config';
-import redis from '../config/redis';
+import { AppDataSource } from '../data-source.js';
+import { config } from '../config/index.js';
+import redis from '../config/redis.js';
 import { Repository } from 'typeorm';
-import { Credential } from '../entity/credential.entity';
-import { User } from '../entity/user.entity';
-import { createError } from '../utils';
-import { publishUserRegistered } from '../events/producers/userRegistered.producer';
+import { Credential } from '../entity/credential.entity.js';
+import { User } from '../entity/user.entity.js';
+import { createError } from '../utils/index.js';
+import { publishUserRegistered } from '../events/producers/userRegistered.producer.js';
 
 interface RegisterDto {
   firstName: string;
@@ -61,7 +61,7 @@ class AuthService {
   async login(email: string, password: string) {
     const credential = await this.credentialRepository.findOne({
       where: { email },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     if (!credential) {

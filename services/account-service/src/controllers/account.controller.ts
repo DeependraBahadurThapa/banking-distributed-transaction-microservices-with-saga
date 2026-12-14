@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
 
-import { AccountType } from '../entity/account.entity';
-import { AccountService } from '../services/account.service';
-import { SAVINGS_ACCOUNT } from '../constants';
-import { TransactionType } from '../types/transaction.types';
+import { AccountType } from '../entity/account.entity.js';
+import { AccountService } from '../services/account.service.js';
+import { SAVINGS_ACCOUNT } from '../constants/index.js';
+import { TransactionType } from '../types/transaction.types.js';
 
 const createSchema = z.object({
   accountType: z
@@ -47,15 +47,15 @@ export class AccountController {
 
   async get(req: Request, res: Response): Promise<any> {
     const account = await this.accountService.findByAccountNumber(
-      req.params.accountNumber.toString(),
-      parseInt(req.params.userId.toString()),
+      req.params.accountNumber?.toString()||"",
+      parseInt(req.params.userId?.toString()|| ""),
     );
 
     return res.status(200).json(account);
   }
 
   async delete(req: Request, res: Response): Promise<any> {
-    await this.accountService.delete(req.userId, req.params.accountNumber.toString());
+    await this.accountService.delete(req.userId, req.params.accountNumber?.toString()||"");
 
     return res.status(200).json({ message: 'account deleted' });
   }

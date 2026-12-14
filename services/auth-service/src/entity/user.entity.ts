@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
 } from "typeorm";
 
-import { Credential } from "./credential.entity";
+import { Credential } from "./credential.entity.js";
 
 @Entity()
 export class User {

@@ -1,8 +1,8 @@
 import { Server } from 'http';
-import { AppDataSource } from '../data-source';
-import logger from '../config/logger';
-import { redisClient } from '../config/redis';
-import { disconnectKafka } from '../events/kafka';
+import { AppDataSource } from '../data-source.js';
+import logger from '../config/logger.js';
+import { redisClient } from '../config/redis.js';
+import { disconnectKafka } from '../events/kafka.js';
 
 export const setupGracefulShutdown = (server: Server) => {
   const shutdown = async (signal: string) => {

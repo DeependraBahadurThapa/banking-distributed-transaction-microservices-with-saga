@@ -1,13 +1,13 @@
-import { AppDataSource } from '../data-source';
+import { AppDataSource } from '../data-source.js';
 import { Repository } from 'typeorm';
-import { AccountType, Account } from '../entity/account.entity';
-import { createError, generateAccountNumber } from '../utils';
+import { AccountType, Account } from '../entity/account.entity.js';
+import { createError, generateAccountNumber } from '../utils/index.js';
 import { ERROR_CODES } from '@vbank/constants';
-import { publishAccountCreated } from '../events/producers/accountCreated.producer';
-import logger from '../config/logger';
-import { publishAccountDeleted } from '../events/producers/accountDeleted.producer';
-import { SAVINGS_ACCOUNT } from '../constants';
-import { TransactionType } from '../types/transaction.types';
+import { publishAccountCreated } from '../events/producers/accountCreated.producer.js';
+import logger from '../config/logger.js';
+import { publishAccountDeleted } from '../events/producers/accountDeleted.producer.js';
+import { SAVINGS_ACCOUNT } from '../constants/index.js';
+import { TransactionType } from '../types/transaction.types.js';
 
 interface AccountCreateDto {
   userId: number;

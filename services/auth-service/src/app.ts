@@ -3,16 +3,17 @@ import "dotenv/config";
 import express from 'express';
 import helmet from 'helmet';
 
-import { verifyToken } from './middlewares/auth.middleware';
-import { errorHandler } from './middlewares/error.middleware';
-import { corsMiddleware } from './middlewares/cors.middleware';
-import logger from './config/logger';
-import { reqLogger } from './middlewares/req.middleware';
-import { AppDataSource } from './data-source';
-import { config } from './config';
-import { authRouter, indexRouter } from './routes';
-import init from './init';
-import { setupGracefulShutdown } from './utils/shutdown';
+import { verifyToken } from './middlewares/auth.middleware.js';
+import { errorHandler } from './middlewares/error.middleware.js';
+import { corsMiddleware } from './middlewares/cors.middleware.js';
+import logger from './config/logger.js';
+import { reqLogger } from './middlewares/req.middleware.js';
+import { AppDataSource } from './data-source.js';
+import { config } from './config/index.js';
+import { indexRouter,authRouter } from './routes/index.js';
+
+import init from './init/index.js';
+import { setupGracefulShutdown } from './utils/shutdown.js';
 
 const app = express();
 

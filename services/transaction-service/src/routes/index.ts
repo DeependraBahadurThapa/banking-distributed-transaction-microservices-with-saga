@@ -1,2 +1,2 @@
-export * from './index.route';
-export * from './transaction.route';
+export * from './index.route.js';
+export * from './transaction.route.js';

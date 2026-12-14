@@ -1,7 +1,7 @@
-import { connectKafka } from '../events/kafka';
-import { startConsumers } from '../events/consumers';
-import logger from '../config/logger';
-import { config } from '../config';
+import { connectKafka } from '../events/kafka.js';
+import { startConsumers } from '../events/consumers/index.js';
+import logger from '../config/logger.js';
+import { config } from '../config/index.js';
 
 export default async () => {
   try {

@@ -1,10 +1,10 @@
-import { AppDataSource } from '../data-source';
+import { AppDataSource } from '../data-source.js';
 import { Repository } from 'typeorm';
 import axios from 'axios';
 
-import { Transaction, TransactionType } from '../entity/transaction.entity';
-import logger from '../config/logger';
-import { createError } from '../utils';
+import { Transaction, TransactionType } from '../entity/transaction.entity.js';
+import logger from '../config/logger.js';
+import { createError } from '../utils/index.js';
 import {
   BANK_CODE,
   ERROR_CODES,
@@ -13,14 +13,14 @@ import {
   TransactionStatus,
 } from '@vbank/constants';
 
-import { publishTransactionEvent } from '../events/producers/transactionEvents.producer';
-import { config } from '../config';
+import { publishTransactionEvent } from '../events/producers/transactionEvents.producer.js';
+import { config } from '../config/index.js';
 import {
   ExternalTransactionInboundDto,
   ExternalTransferReceiptDto,
   ExternalTransferTransactionDto,
   TransferTransactionDto,
-} from '../types';
+} from '../types/index.js';
 
 export class TransactionService {
   transactionRepository: Repository<Transaction>;
@@ -74,7 +74,7 @@ export class TransactionService {
   ): Promise<Transaction> {
     try {
       const transaction = new Transaction();
-      transaction.userId = data.userId;
+      transaction.userId = data.userId ||0;
       transaction.sourceAccountNumber = data.sourceAccountNumber;
       transaction.destinationAccountNumber = data.destinationAccountNumber;
       transaction.amount = data.amount;
@@ -84,8 +84,8 @@ export class TransactionService {
       transaction.isSourceExternal = data.sourceBankCode !== BANK_CODE;
       transaction.isDestinationExternal =
         data.destinationBankCode !== BANK_CODE;
-      transaction.sourceBankCode = data.sourceBankCode;
-      transaction.destinationBankCode = data.destinationBankCode;
+      transaction.sourceBankCode = data.sourceBankCode ||"";
+      transaction.destinationBankCode = data.destinationBankCode||"";
       transaction.referenceId = data.referenceId || '';
       transaction.isInternal = false;
 

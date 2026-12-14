@@ -1,5 +1,5 @@
 import { customAlphabet } from 'nanoid';
-import { AccountType } from '../entity/account.entity';
+import { AccountType } from '../entity/account.entity.js';
 
 export const createError = (
   message: string,

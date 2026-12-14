@@ -5,10 +5,10 @@ import express, { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 
-import { limiter } from './middlewares/rate-limiter.middleware';
-import { config } from './config';
-import logger from './config/logger';
-import { proxyServices } from './config/services';
+import { limiter } from './middlewares/rate-limiter.middleware.js';
+import { config } from './config/index.js';
+import logger from './config/logger.js';
+import { proxyServices } from './config/services.js';
 
 const app = express();
 

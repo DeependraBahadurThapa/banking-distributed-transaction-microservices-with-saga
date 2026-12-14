@@ -5,10 +5,10 @@ import {
   TransactionEventData,
   TransactionStatus,
 } from '@vbank/constants';
-import { transactionService } from '../../services/transaction.service';
-import logger from '../../config/logger';
-import { createConsumer } from '../kafka';
-import { publishTransactionEvent } from '../producers/transactionEvents.producer';
+import { transactionService } from '../../services/transaction.service.js';
+import logger from '../../config/logger.js';
+import { createConsumer } from '../kafka.js';
+import { publishTransactionEvent } from '../producers/transactionEvents.producer.js';
 
 export const startTransactionEventsConsumer = async (): Promise<Consumer> => {
   const consumer = createConsumer('ts-transaction-events-cg');

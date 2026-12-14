@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
-import AuthService from '../services/auth.service';
+import AuthService from '../services/auth.service.js';
 
 const registerSchema = z.object({
   firstName: z.string().min(3).max(50),

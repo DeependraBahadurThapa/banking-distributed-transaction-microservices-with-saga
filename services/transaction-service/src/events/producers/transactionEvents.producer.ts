@@ -1,6 +1,6 @@
 import { TRANSACTION_TOPICS, TransactionEventData } from '@vbank/constants';
 import { BaseProducer } from '@vbank/kafka-client';
-import { producer } from '../kafka';
+import { producer } from '../kafka.js';
 
 class TransactionEventsProducer extends BaseProducer<TransactionEventData> {
   protected readonly topic = TRANSACTION_TOPICS.TRANSACTION_EVENTS;

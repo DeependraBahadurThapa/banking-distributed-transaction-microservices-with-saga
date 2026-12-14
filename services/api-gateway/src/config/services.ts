@@ -1,8 +1,8 @@
 import { Application } from 'express';
 import { createProxyMiddleware, Options } from 'http-proxy-middleware';
-import { config } from '.';
-import logger from './logger';
-import { ProxyErrorResponse, ServiceConfig } from '../types';
+import { config } from './index.js';
+import logger from './logger.js';
+import { ProxyErrorResponse, ServiceConfig } from '../types/index.js';
 
 class ServiceProxy {
   private static readonly serviceConfigs: ServiceConfig[] = [

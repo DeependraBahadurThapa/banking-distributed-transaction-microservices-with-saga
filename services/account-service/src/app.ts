@@ -1,14 +1,14 @@
 import "dotenv/config";
 
 import express from "express";
-import { verifyToken } from "./middlewares/auth.middleware";
-import { accountRouter, indexRouter } from "./routes";
-import logger from "./config/logger";
-import { reqLogger } from "./middlewares/req.middleware";
-import { AppDataSource } from "./data-source";
-import { config } from "./config";
-import init from "./init";
-import { errorHandler } from "./middlewares/error.middleware";
+import { verifyToken } from "./middlewares/auth.middleware.js";
+import { accountRouter, indexRouter } from "./routes/index.js";
+import logger from "./config/logger.js";
+import { reqLogger } from "./middlewares/req.middleware.js";
+import { AppDataSource } from "./data-source.js";
+import { config } from "./config/index.js";
+import init from "./init/index.js";
+import { errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
 

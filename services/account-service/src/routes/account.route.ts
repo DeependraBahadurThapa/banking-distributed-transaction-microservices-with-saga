@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { AccountController } from '../controllers/account.controller';
-import { accountService } from '../services/account.service';
+import { AccountController } from '../controllers/account.controller.js';
+import { accountService } from '../services/account.service.js';
 
 const accountRouter = Router();
 const accountController = new AccountController(accountService);

@@ -4,11 +4,11 @@ import {
   TRANSACTION_EVENT_TYPES,
   TransactionEventData,
 } from '@vbank/constants';
-import logger from '../../config/logger';
-import { kafkaClient } from '../kafka';
-import { accountService } from '../../services/account.service';
-import { TransactionType } from '../../types/transaction.types';
-import { publishTransactionEvent } from '../producers/transactionEvents.producer';
+import logger from '../../config/logger.js';
+import { kafkaClient } from '../kafka.js';
+import { accountService } from '../../services/account.service.js';
+import { TransactionType } from '../../types/transaction.types.js';
+import { publishTransactionEvent } from '../producers/transactionEvents.producer.js';
 
 export const startTransactionEventsConsumer = async (): Promise<Consumer> => {
   const consumer = kafkaClient.createConsumer('as-transaction-events-cg');

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import { TransactionService } from '../services/transaction.service';
-import logger from '../config/logger';
+import { TransactionService } from '../services/transaction.service.js';
+import logger from '../config/logger.js';
 
 const TransferExternalReceiptSchema = z.object({
   referenceId: z.string(),
