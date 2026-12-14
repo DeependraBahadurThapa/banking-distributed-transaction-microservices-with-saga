@@ -2,10 +2,10 @@
   "name": "mock-central-bank-service",
   "version": "1.0.0",
   "description": "mock central bank service for vbank to process external transactions",
-  "main": "src/app.ts",
+  "main": "src/app.js",
   "scripts": {
-    "start": "ts-node src/index.ts",
-    "dev": "ts-node-dev src/index.ts",
+    "start": "node src/index.js",
+    "dev": "tsx src/index.ts",
     "build": "tsc",
     "test": "jest"
   },
@@ -18,8 +18,8 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }
