@@ -1,15 +1,16 @@
-import jwt from 'jsonwebtoken';
-import ms from 'ms';
-import bcrypt from 'bcrypt';
+import jwt from "jsonwebtoken";
+import ms from "ms";
+import bcrypt from "bcrypt";
 
-import { AppDataSource } from '../data-source.js';
-import { config } from '../config/index.js';
-import redis from '../config/redis.js';
-import { Repository } from 'typeorm';
-import { Credential } from '../entity/credential.entity.js';
-import { User } from '../entity/user.entity.js';
-import { createError } from '../utils/index.js';
-import { publishUserRegistered } from '../events/producers/userRegistered.producer.js';
+import { AppDataSource } from "../data-source.js";
+import { config } from "../config/index.js";
+import redis from "../config/redis.js";
+import { Repository } from "typeorm";
+import { Credential } from "../entity/credential.entity.js";
+import { User } from "../entity/user.entity.js";
+import { createError } from "../utils/index.js";
+import { publishUserRegistered } from "../events/producers/userRegistered.producer.js";
+import logger from "../config/logger.js";
 
 interface RegisterDto {
   firstName: string;
@@ -31,7 +32,7 @@ class AuthService {
     const existing = await this.credentialRepository.findOneBy({ email });
 
     if (existing) {
-      throw createError('email already in use', 400);
+      throw createError("email already in use", 400);
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -65,7 +66,7 @@ class AuthService {
     });
 
     if (!credential) {
-      throw createError('invalid credentials', 401);
+      throw createError("invalid credentials", 401);
     }
 
     const isValidPassword = await bcrypt.compare(
@@ -74,7 +75,7 @@ class AuthService {
     );
 
     if (!isValidPassword) {
-      throw createError('invalid credentials', 401);
+      throw createError("invalid credentials", 401);
     }
 
     const token = jwt.sign(
@@ -88,11 +89,15 @@ class AuthService {
       { expiresIn: config.JWT_EXPIRES_IN as ms.StringValue },
     );
 
-    await redis.setex(
-      `auth:${credential.user.id}:${token}`,
-      24 * 60 * 60,
-      'true',
-    );
+    const key = `auth:${credential.user.id}:${token}`;
+
+    await redis.setex(key, 86400, "true");
+
+    logger.info("Redis session saved", {
+      key,
+      value: await redis.get(key),
+      ttl: await redis.ttl(key),
+    });
 
     return {
       token,

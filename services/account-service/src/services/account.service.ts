@@ -2,7 +2,6 @@ import { AppDataSource } from '../data-source.js';
 import { Repository } from 'typeorm';
 import { AccountType, Account } from '../entity/account.entity.js';
 import { createError, generateAccountNumber } from '../utils/index.js';
-import { ERROR_CODES } from '@vbank/constants';
 import { publishAccountCreated } from '../events/producers/accountCreated.producer.js';
 import logger from '../config/logger.js';
 import { publishAccountDeleted } from '../events/producers/accountDeleted.producer.js';
@@ -141,44 +140,7 @@ export class AccountService {
     return account;
   }
 
-  async updateBalanceByAccountNumber(
-    accountNumber: string,
-    type: TransactionType,
-    amount: number,
-  ) {
-    amount = Math.abs(amount);
 
-    const account = await this.accountRepository.findOneBy({
-      accountNumber,
-    });
-
-    if (!account) {
-      throw createError(
-        'account not found',
-        404,
-        ERROR_CODES.ACCOUNT_NOT_FOUND,
-      );
-    }
-
-    if (type === TransactionType.CREDIT) {
-      account.balance += amount;
-    } else if (type === TransactionType.DEBIT) {
-      if (account.balance < amount) {
-        throw createError(
-          'insufficient balance',
-          400,
-          ERROR_CODES.INSUFFICIENT_BALANCE,
-        );
-      }
-
-      account.balance -= amount;
-    }
-
-    account.balance = Number(account.balance.toFixed(2));
-    await this.accountRepository.save(account);
-
-    return account;
-  }
 }
 
 export const accountService = new AccountService();

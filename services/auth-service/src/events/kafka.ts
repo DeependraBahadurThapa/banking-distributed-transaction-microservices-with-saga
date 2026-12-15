@@ -2,8 +2,6 @@ import KafkaClient from '@vbank/kafka-client';
 import { config } from '../config/index.js';
 import logger from '../config/logger.js';
 
-console.log(config.KAFKA_BROKER,"BROKER")
-
 const kafkaClient = new KafkaClient(config.SERVICE_NAME, [config.KAFKA_BROKER]);
 
 export const producer = kafkaClient.getProducer();

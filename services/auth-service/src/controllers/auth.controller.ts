@@ -4,9 +4,9 @@ import AuthService from '../services/auth.service.js';
 
 const registerSchema = z.object({
   firstName: z.string().min(3).max(50),
-  lastName: z.string().min(3).max(50),
-  email: z.string().email(),
-  password: z.string().min(6).max(100),
+  lastName: z.string().min(1).max(50),
+  email: z.email(),
+  password: z.string().min(4).max(100),
 });
 
 const loginSchema = z.object({
