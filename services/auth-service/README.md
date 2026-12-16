@@ -126,11 +126,3 @@ The service uses PostgreSQL with TypeORM for data persistence. The main entities
 This service integrates with:
 - Account Service (for account creation after registration)
 - Transaction Service (for user verification)
-
-## Contributing
-
-Please follow the established coding style and commit message conventions when contributing to this service.
-
-## License
-
-This project is licensed under the terms of the LICENSE file included in the repository.

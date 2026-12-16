@@ -118,11 +118,3 @@ The service uses PostgreSQL with TypeORM for data persistence. The main entity i
 This service integrates with:
 - Transaction Service (for transaction processing)
 - Auth Service (for user verification)
-
-## Contributing
-
-Please follow the established coding style and commit message conventions when contributing to this service.
-
-## License
-
-This project is licensed under the terms of the LICENSE file included in the repository.

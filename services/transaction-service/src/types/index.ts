@@ -1,4 +1,4 @@
-import { TransactionType } from '../entity/transaction.entity';
+import { TransactionType } from '../entity/transaction.entity.js';
 
 export interface CustomError extends Error {
   statusCode?: number;

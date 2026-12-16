@@ -5,8 +5,8 @@ import logger from "../config/logger.js";
 const kafkaClient = new KafkaClient(config.SERVICE_NAME, [config.KAFKA_BROKER]);
 
 export const producer = kafkaClient.getProducer();
-export const createConsumer = (groupId: string) =>
-  kafkaClient.createConsumer(groupId);
+
+export const createConsumer = (groupId: string) => kafkaClient.createConsumer(groupId);
 
 export const connectKafka = async () => {
   try {

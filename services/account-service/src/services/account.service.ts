@@ -124,6 +124,7 @@ export class AccountService {
       throw createError('account not found', 404);
     }
 
+    // you can also check for forzen or closed account scenarios for both source and destination account holders
     if (type === TransactionType.CREDIT) {
       account.balance += amount;
     } else if (type === TransactionType.DEBIT) {

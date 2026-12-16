@@ -6,13 +6,17 @@ import { config } from '../config/index.js';
 
 const transactionRouter = Router();
 const transactionController = new TransactionController(transactionService);
-const externalTransactionController = new ExternalTransactionController(
-  transactionService,
-);
+const externalTransactionController = new ExternalTransactionController( transactionService);
 
 transactionRouter.post(
   '/transfer',
   transactionController.transfer.bind(transactionController),
+);
+
+
+transactionRouter.get(
+  '/:transactionId',
+  transactionController.getByTransactionId.bind(transactionController),
 );
 
 transactionRouter.post(
@@ -20,10 +24,6 @@ transactionRouter.post(
   transactionController.transferExternalOutbound.bind(transactionController),
 );
 
-transactionRouter.get(
-  '/:transactionId',
-  transactionController.getByTransactionId.bind(transactionController),
-);
 
 transactionRouter.get(
   '/by-reference/:referenceId',

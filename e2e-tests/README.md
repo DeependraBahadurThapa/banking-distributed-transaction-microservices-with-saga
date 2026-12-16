@@ -72,12 +72,3 @@ The tests are designed to run in sequence and build on each other:
 ## Clean-up
 
 The tests include clean-up logic in the `afterAll` hooks to remove test data where possible. However, some data like user records may remain in the database after testing.
-
-## Adding New Tests
-
-When adding new tests:
-
-1. Follow the naming convention: `NN-feature-name.test.ts` where NN is a sequence number
-2. Consider dependencies between tests and proper ordering
-3. Use the utility functions in `utils.ts` for authentication and common operations
-4. Add clean-up code to avoid polluting the database

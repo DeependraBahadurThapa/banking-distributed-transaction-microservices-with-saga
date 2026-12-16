@@ -57,8 +57,6 @@ cp .env.example .env
 - `npm start` - Start the production server
 - `npm run dev` - Start the development server with hot-reload
 - `npm run build` - Build the TypeScript code
-- `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
 - `npm test` - Run tests
 
 ## Architecture
@@ -87,8 +85,7 @@ The API Gateway acts as a reverse proxy, forwarding requests to the appropriate 
 
 ### Development Dependencies
 - TypeScript
-- ESLint & Prettier for code quality
-- ts-node & ts-node-dev for development
+- tsx for development
 - Jest for testing
 
 ## Security
@@ -99,7 +96,3 @@ The API Gateway implements several security measures:
 - Security headers via Helmet
 - JWT-based authentication
 - Request timeout protection
-
-## License
-
-This project is licensed under the MIT License. 
